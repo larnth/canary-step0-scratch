@@ -1,0 +1,16 @@
+# Written by Canary's scripts/github-step0-checks.ts. Scratch repo only.
+name: canary-step0-ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  canary-step0-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hold a branch whose name ends in -slow
+        if: github.event_name == 'pull_request' && endsWith(github.head_ref, '-slow')
+        run: sleep 120
+      - run: echo ok

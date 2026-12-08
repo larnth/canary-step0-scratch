@@ -10,10 +10,13 @@ jobs:
     name: Stock tests and container health
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    env:
+      STOCK_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+          ref: ${{ env.STOCK_REVISION }}
           fetch-depth: 0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -21,17 +24,13 @@ jobs:
       - run: node --test
       - name: Exercise the stock regression and restore the healthy revision
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            mkdir "$RUNNER_TEMP/stock-release"
-            bash scripts/smoke.sh --export "$RUNNER_TEMP/stock-release"
-          else
-            bash scripts/smoke.sh
-          fi
-      - name: Save the tested image from main
-        if: github.event_name == 'push'
+          test "$(git rev-parse HEAD)" = "$STOCK_REVISION"
+          mkdir "$RUNNER_TEMP/stock-release"
+          bash scripts/smoke.sh --export "$RUNNER_TEMP/stock-release"
+      - name: Save the tested healthy image
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: stock-image-${{ github.sha }}
+          name: stock-image-${{ env.STOCK_REVISION }}
           path: ${{ runner.temp }}/stock-release/
           if-no-files-found: error
           retention-days: 14

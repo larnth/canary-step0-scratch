@@ -8,7 +8,7 @@ Run `node --test` on Node 22. On a test machine with Docker Compose, run `bash s
 
 ## Deploy the tested service
 
-Stock service CI publishes the healthy image when a change reaches `main`. Download the `stock-image-<commit>` artifact from that successful run to a dedicated directory on the Docker host. Extract it there and use the full commit SHA for the release:
+Stock service CI publishes the verified healthy image for each tested revision. For a release from `main`, download the `stock-image-<commit>` artifact from the successful push run to a dedicated directory on the Docker host. Extract it there and use the full commit SHA for the release:
 
 ```sh
 export TOY_REVISION='<full commit SHA>'

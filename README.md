@@ -22,3 +22,14 @@ sha256sum --check SHA256SUMS &&
 Compose runs one stock service with 96 MiB of memory, a quarter of a CPU, 32 processes, and bounded logs. It listens on its own loopback interface. Docker runs the health check inside the container, and Canary observes the health and source revision through Docker. The deployment uses no host port, host mount, or provider key.
 
 To inspect stock, run `docker compose --file compose.yaml exec -T stock wget -qO- http://127.0.0.1:8080/stock` with the same release variables set. To stop the lab, use `docker compose --project-name canary-toy-lab --file compose.yaml down`.
+
+## Orders service
+
+A second small service with no dependencies, under `src/orders/`, with tests under `test/orders/`. `node --test` runs
+them with the stock tests. Canary's local reproduce-and-fix trials use it. The stock service, its image and its
+workflow do not load it. It carries three known bugs, and each stays quiet in a running service
+(`node src/orders/service.js`) unless its control file exists (see `control/README.md`):
+
+- a profile request with no signed-in user fails instead of answering 401;
+- an order placed while the warehouse is down ends the process;
+- the price cache never drops an entry.

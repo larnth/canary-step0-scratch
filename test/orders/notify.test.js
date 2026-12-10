@@ -1,7 +1,6 @@
-'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { recordOrder } = require('../src/notify');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { recordOrder } from '../../src/orders/notify.js';
 
 test('records an order and tells the warehouse', async () => {
   const orders = [];

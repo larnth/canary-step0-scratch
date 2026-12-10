@@ -1,11 +1,9 @@
 {
-  "name": "toy-orders",
+  "name": "canary-stock-lab",
   "private": true,
-  "version": "0.0.0",
-  "description": "A small service with three known bugs, for Canary's local reproduce-and-fix trials.",
+  "type": "module",
   "scripts": {
     "start": "node src/server.js",
     "test": "node --test"
-  },
-  "engines": { "node": ">=22" }
+  }
 }

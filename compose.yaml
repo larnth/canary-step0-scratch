@@ -1,0 +1,24 @@
+name: canary-toy-lab
+services:
+  stock:
+    image: "${TOY_IMAGE:?Set TOY_IMAGE to the image built for this revision}"
+    pull_policy: never
+    network_mode: none
+    read_only: true
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    memswap_limit: 96m
+    cpus: 0.25
+    pids_limit: 32
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"
+    restart: unless-stopped
+    labels:
+      canary.monitor: "true"
+      org.opencontainers.image.source: "https://github.com/larnth/canary-step0-scratch"
+      org.opencontainers.image.revision: "${TOY_REVISION:?Set TOY_REVISION to the full Git commit SHA}"

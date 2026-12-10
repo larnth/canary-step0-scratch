@@ -1,6 +1,6 @@
 # Drill control files
 
-The service runs clean unless a file with one of these names exists in this folder:
+The orders service runs clean unless a file with one of these names exists in this folder:
 
 - `no-user`: sends a profile request with no signed-in user every 5 seconds.
 - `warehouse-down`: makes the warehouse refuse every order, and places one every 5 seconds.

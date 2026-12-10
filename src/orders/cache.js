@@ -1,8 +1,6 @@
-'use strict';
-
 // A price cache. It holds at most `maxEntries` prices; when a new product would
 // take it over that, the product that was added first is dropped.
-function createCache({ maxEntries = 100 } = {}) {
+export function createCache({ maxEntries = 100 } = {}) {
   const entries = new Map();
   return {
     maxEntries,
@@ -17,5 +15,3 @@ function createCache({ maxEntries = 100 } = {}) {
     },
   };
 }
-
-module.exports = { createCache };

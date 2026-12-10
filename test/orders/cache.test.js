@@ -1,7 +1,6 @@
-'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { createCache } = require('../src/cache');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createCache } from '../../src/orders/cache.js';
 
 test('returns what was stored', () => {
   const cache = createCache({ maxEntries: 3 });

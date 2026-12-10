@@ -3,8 +3,17 @@
 // failure must be reported to the caller's log, not left to end the process.
 export function recordOrder(orders, order, warehouse, log = console) {
   orders.push({ ...order, recordedAt: Date.now() });
-  warehouse.send(order).then(() => {
-    log.info(`warehouse told about order ${order.id}`);
-  });
+  const fail = (error) => {
+    log.error(`warehouse not told about order ${order.id}: ${error?.message ?? error}`);
+  };
+  try {
+    Promise.resolve(warehouse.send(order))
+      .then(() => {
+        log.info(`warehouse told about order ${order.id}`);
+      })
+      .catch(fail);
+  } catch (error) {
+    fail(error);
+  }
   return { recorded: true };
 }

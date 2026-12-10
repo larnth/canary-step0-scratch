@@ -8,6 +8,10 @@ export function createCache({ maxEntries = 100 } = {}) {
       return entries.get(key);
     },
     set(key, value) {
+      if (!entries.has(key) && entries.size >= maxEntries) {
+        const oldest = entries.keys().next();
+        if (!oldest.done) entries.delete(oldest.value);
+      }
       entries.set(key, value);
     },
     get size() {
